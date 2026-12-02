@@ -1,0 +1,13 @@
+# Teruskan header Authorization ke PHP (Apache sering membuangnya)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} ^(.*)
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+</IfModule>
+
+Options -Indexes
+
+# File internal tidak boleh dibuka lewat browser
+<FilesMatch "^(config|lib|skin)\.php$|\.sql$|\.md$">
+  Require all denied
+</FilesMatch>
